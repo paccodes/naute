@@ -56,7 +56,9 @@ export const useMarkdown = (content: string): string => {
 
     const marked = createMarked(highlighter, shikiThemeName);
 
-    return DOMPurify.sanitize(marked.parse(content) as string);
+    return DOMPurify.sanitize(marked.parse(content) as string, {
+      SANITIZE_NAMED_PROPS: true,
+    });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [content, highlighter, loadedLanguages, shikiThemeName]);
 

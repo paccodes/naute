@@ -8,14 +8,26 @@ import {
 
 import { COLOR_THEMES } from "../theme";
 
+import { createSlugger } from "./create-slugger";
+
 let highlighterPromise: Promise<HighlighterCore> | null = null;
 
 export const createMarked = (
   highlighter: HighlighterCore,
   shikiTheme: string,
 ): Marked => {
+  const getSlug = createSlugger();
+
   return new Marked({
     renderer: {
+      heading({ tokens, depth }) {
+        const html = this.parser.parseInline(tokens);
+        const id = getSlug(
+          this.parser.parseInline(tokens, this.parser.textRenderer),
+        );
+
+        return `<h${depth} id="${id}">${html}</h${depth}>\n`;
+      },
       code({ text, lang }) {
         const language =
           lang && highlighter.getLoadedLanguages().includes(lang)

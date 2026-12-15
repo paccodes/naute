@@ -2,6 +2,7 @@ export { AccountMenu } from "./account-menu";
 export { AiNoteDialog } from "./ai-note-dialog";
 export { ColorThemeMenu } from "./color-theme-menu";
 export { Layout } from "./layout";
+export { MarkdownContent } from "./markdown-content";
 export { Navbar } from "./navbar";
 export { NoteCard } from "./note-card";
 export { NoteListHeader } from "./note-list-header";

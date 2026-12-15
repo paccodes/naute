@@ -1,3 +1,4 @@
+import { MarkdownContent } from "../components";
 import { cn } from "../utils";
 
 import { useNoteViewPage } from "./use-note-view-page";
@@ -81,10 +82,7 @@ export const NoteViewPage = () => {
         </div>
       </div>
       <div className="flex-1 overflow-y-auto p-4 md:px-8 md:py-6">
-        <div
-          className="markdown-preview mx-auto max-w-5xl"
-          dangerouslySetInnerHTML={{ __html: markdownHtml }}
-        />
+        <MarkdownContent className="mx-auto max-w-5xl" html={markdownHtml} />
       </div>
     </div>
   );

@@ -2,6 +2,8 @@ import { type RefObject, useState } from "react";
 
 import { cn } from "../utils";
 
+import { MarkdownContent } from "./markdown-content";
+
 type Tab = "editor" | "preview";
 
 interface Props {
@@ -51,15 +53,15 @@ export const NoteEditor = ({ editorRef, previewHtml }: Props) => {
             activeTab === "editor" ? "block" : "hidden xl:block",
           )}
         />
-        <div
+        <MarkdownContent
           className={cn(
-            "markdown-preview min-h-0 flex-1",
+            "min-h-0 flex-1",
             "overflow-y-auto rounded-xl xl:rounded-l-none xl:rounded-r-xl",
             "border p-4 xl:border-l-0 xl:p-6",
             "border-edge bg-panel",
             activeTab === "preview" ? "block" : "hidden xl:block",
           )}
-          dangerouslySetInnerHTML={{ __html: previewHtml }}
+          html={previewHtml}
         />
       </div>
     </div>
