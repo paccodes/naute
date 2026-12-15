@@ -65,12 +65,12 @@ No test framework is configured. There are no test files in the codebase.
 
 - `auth/` — OAuth 2.0 Authorization Code + PKCE flow with Cognito; access token kept in React state. Refresh token persistence is gated by `isStandalone()` (`utils.ts`): normal browsers rely on the HTTP-only cookie set by the backend `/auth/*` endpoints, while an installed (standalone) PWA stores the refresh token in `localStorage` and sends it in the `/auth/refresh` body — iOS home-screen apps do not reliably persist cookies across launches
 - `services/api.ts` — Typed API client via `createApiClient(getToken)` higher-order function with automatic token injection
-- `hooks/` — TanStack Query hooks (`useNotes`, `useNote`, `useSaveNote`, `useDeleteNote`, `useAiNote`), editor/markdown helpers (`useNoteEditor`, `useMarkdown`), the popover open/close hook (`useDisclosure`), the API client hook (`useApiClient`), and shared `query-keys.ts`
-- `components/` — Layout, Navbar, AccountMenu, ColorThemeMenu, Sidebar, NoteCard, NoteListHeader, NoteEditor, NoteWorkspace, AiNoteDialog, Dropdown
+- `hooks/` — TanStack Query hooks (`useNotes`, `useNote`, `useSaveNote`, `useDeleteNote`, `useAiNote`), editor/markdown helpers (`useNoteEditor`, `useMarkdown`), the note view outline hook (`useNoteOutline`: extracts `h2`/`h3` headings and tracks the active one while scrolling), the popover open/close hook (`useDisclosure`), the API client hook (`useApiClient`), and shared `query-keys.ts`
+- `components/` — Layout, Navbar, AccountMenu, ColorThemeMenu, Sidebar, NoteCard, NoteListHeader, NoteEditor, NoteWorkspace, NoteOutline, MarkdownContent, AiNoteDialog, Dropdown
 - `pages/` — LandingPage, CallbackPage, NoteListPage, NoteViewPage, NoteEditorPage (split-pane: CodeMirror 6 editor + marked/Shiki/DOMPurify preview); each page has a co-located `use-*-page.ts` hook that owns its state and side effects
 - `theme/` — Color theme registry (`COLOR_THEMES` in `color-themes.ts`: Kanagawa and Gruvbox) with light/dark variants, selectable via `ColorThemeMenu` in the navbar and persisted in `localStorage`; each color theme combines a CSS variable palette (`palettes/*.css`, scoped by `data-color-theme` on `<html>`), a CodeMirror theme (`codemirror/`), and a Shiki theme (`shiki/`). `ThemeContext` exposes the active `colorTheme` and `setColorTheme` alongside the light/dark `theme`
-- `utils/` — Shared helpers (`cn`, `getRelativeTimeString`, Shiki/marked highlighter setup)
-- `types.ts` — Frontend-only types (`Tag`, `SortField`, `SortOrder`)
+- `utils/` — Shared helpers (`cn`, `getRelativeTimeString`, `handleAnchorClick` for in-page anchor links, Shiki/marked highlighter setup with `createSlugger` for heading ids)
+- `types.ts` — Frontend-only types (`Tag`, `SortField`, `DateField`, `SortOrder`, `OutlineHeading`)
 - `constants.ts` — Shared frontend constants (`SORT_ORDER_LABELS`, used by the sort dropdown and note list header)
 - `env.ts` — Centralized type-safe access to all `VITE_*` environment variables
 - `main.tsx` — Wires `BrowserRouter`, `ThemeProvider`, `AuthProvider`, and `QueryClientProvider`
