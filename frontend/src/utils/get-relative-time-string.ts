@@ -1,14 +1,30 @@
 const SECONDS_PER_MINUTE = 60;
 const MINUTES_PER_HOUR = 60;
 const HOURS_PER_DAY = 24;
-const DAYS_PER_MONTH = 30;
+
+const shortDateFormat = new Intl.DateTimeFormat(undefined, {
+  day: "numeric",
+  month: "short",
+});
+
+const shortDateWithYearFormat = new Intl.DateTimeFormat(undefined, {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+});
+
+const fullDateFormat = new Intl.DateTimeFormat(undefined, {
+  dateStyle: "full",
+  timeStyle: "short",
+});
 
 export const getRelativeTimeString = (dateString: string): string => {
   const date = new Date(dateString);
   const now = new Date();
 
-  const differenceInMilliseconds = now.getTime() - date.getTime();
-  const differenceInSeconds = Math.floor(differenceInMilliseconds / 1000);
+  const differenceInSeconds = Math.floor(
+    (now.getTime() - date.getTime()) / 1000,
+  );
 
   if (differenceInSeconds < SECONDS_PER_MINUTE) {
     return "just now";
@@ -28,15 +44,10 @@ export const getRelativeTimeString = (dateString: string): string => {
     return `${differenceInHours}h ago`;
   }
 
-  const differenceInDays = Math.floor(differenceInHours / HOURS_PER_DAY);
-
-  if (differenceInDays < DAYS_PER_MONTH) {
-    return `${differenceInDays}d ago`;
-  }
-
-  return date.toLocaleDateString(undefined, {
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric",
-  });
+  return date.getFullYear() === now.getFullYear()
+    ? shortDateFormat.format(date)
+    : shortDateWithYearFormat.format(date);
 };
+
+export const getFullDateString = (dateString: string): string =>
+  fullDateFormat.format(new Date(dateString));

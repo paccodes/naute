@@ -2,9 +2,10 @@ import type { NoteSummary } from "@naute/shared";
 import { useMemo, useState } from "react";
 
 import { useNotes } from "../hooks";
-import type { SortField, SortOrder, Tag } from "../types";
+import type { DateField, SortField, SortOrder, Tag } from "../types";
 
 interface ReturnValue {
+  dateField: DateField;
   error: string | null;
   filteredNotes: NoteSummary[];
   hasFilters: boolean;
@@ -15,10 +16,13 @@ interface ReturnValue {
   selectedTagNames: string[];
   sort: SortField;
   tags: Tag[];
+  handleFiltersClear: () => void;
   handleOrderChange: (value: SortOrder) => void;
+  handleSearchClear: () => void;
   handleSearchQueryChange: (value: string) => void;
-  handleSelectedTagNamesChange: (values: string[]) => void;
   handleSortChange: (value: SortField) => void;
+  handleTagsClear: () => void;
+  handleTagToggle: (tagName: string) => void;
 }
 
 export const useNoteListPage = (): ReturnValue => {
@@ -79,6 +83,13 @@ export const useNoteListPage = (): ReturnValue => {
 
   const hasFilters = searchQuery.length > 0 || selectedTagNames.length > 0;
 
+  const dateField: DateField = sort === "updatedAt" ? "updatedAt" : "createdAt";
+
+  const handleFiltersClear = () => {
+    setSearchQuery("");
+    setSelectedTagNames([]);
+  };
+
   const handleOrderChange = (value: SortOrder) => {
     setOrder(value);
   };
@@ -87,15 +98,30 @@ export const useNoteListPage = (): ReturnValue => {
     setSearchQuery(value);
   };
 
-  const handleSelectedTagNamesChange = (values: string[]) => {
-    setSelectedTagNames(values);
+  const handleSearchClear = () => {
+    setSearchQuery("");
   };
 
   const handleSortChange = (value: SortField) => {
     setSort(value);
   };
 
+  const handleTagsClear = () => {
+    setSelectedTagNames([]);
+  };
+
+  const handleTagToggle = (tagName: string) => {
+    setSelectedTagNames((previousTagNames) =>
+      previousTagNames.includes(tagName)
+        ? previousTagNames.filter(
+            (previousTagName) => previousTagName !== tagName,
+          )
+        : [...previousTagNames, tagName],
+    );
+  };
+
   return {
+    dateField,
     error,
     filteredNotes,
     hasFilters,
@@ -106,9 +132,12 @@ export const useNoteListPage = (): ReturnValue => {
     selectedTagNames,
     sort,
     tags,
+    handleFiltersClear,
     handleOrderChange,
+    handleSearchClear,
     handleSearchQueryChange,
-    handleSelectedTagNamesChange,
     handleSortChange,
+    handleTagsClear,
+    handleTagToggle,
   };
 };

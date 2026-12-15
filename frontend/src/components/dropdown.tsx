@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from "react";
-
+import { SORT_ORDER_LABELS } from "../constants";
+import { useDisclosure } from "../hooks";
 import type { SortField, SortOrder } from "../types";
 import { cn } from "../utils";
 
@@ -27,34 +27,15 @@ export const Dropdown = ({
   onOrderChange,
   onSortChange,
 }: Props) => {
-  const [isOpen, setIsOpen] = useState<boolean>(false);
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const handler = (event: MouseEvent) => {
-      if (ref.current && !ref.current.contains(event.target as Node)) {
-        setIsOpen(false);
-      }
-    };
-
-    document.addEventListener("mousedown", handler);
-
-    return () => {
-      document.removeEventListener("mousedown", handler);
-    };
-  }, []);
+  const { isOpen, ref, close, toggle } = useDisclosure();
 
   const currentLabel = SORT_OPTIONS.find(
     (option) => option.value === sort,
   )!.label;
 
-  const handleOptionsToggle = () => {
-    setIsOpen(!isOpen);
-  };
-
   const handleOptionSelectFactory = (option: Option) => () => {
     onSortChange(option.value);
-    setIsOpen(false);
+    close();
   };
 
   const handleOrderChange = () => {
@@ -62,18 +43,23 @@ export const Dropdown = ({
   };
 
   return (
-    <div className="mb-5 flex gap-2" ref={ref}>
+    <div className="flex gap-2" ref={ref}>
       <div className="relative flex-1">
         <button
-          onClick={handleOptionsToggle}
+          onClick={toggle}
           className={cn(
-            "flex w-full items-center justify-between",
-            "rounded-lg border px-3.5 py-2.5 text-sm",
+            "flex h-10 w-full items-center justify-between",
+            "rounded-lg border px-3.5 text-sm",
             "border-edge bg-panel text-ink-dim",
             "hover:bg-highlight transition-colors",
           )}
+          aria-haspopup="listbox"
+          aria-expanded={isOpen}
         >
-          <span>{currentLabel}</span>
+          <span>
+            <span className="text-ink-faint">Sort by </span>
+            {currentLabel}
+          </span>
           <span className="material-icons-outlined text-base">
             {isOpen ? "expand_less" : "expand_more"}
           </span>
@@ -109,12 +95,14 @@ export const Dropdown = ({
       <button
         onClick={handleOrderChange}
         className={cn(
-          "flex aspect-square items-center justify-center self-stretch rounded-lg",
-          "bg-accent/15 text-accent hover:bg-accent/25 transition-colors",
+          "flex size-10 shrink-0 items-center justify-center",
+          "rounded-lg border transition-colors",
+          "border-edge bg-panel text-ink-dim hover:bg-highlight",
         )}
-        title={order === "asc" ? "Ascending" : "Descending"}
+        title={`Sort order: ${SORT_ORDER_LABELS[sort][order]}`}
+        aria-label={`Sort order: ${SORT_ORDER_LABELS[sort][order]}`}
       >
-        <span className="material-icons-outlined text-xl">
+        <span className="material-icons-outlined text-lg">
           {order === "asc" ? "arrow_upward" : "arrow_downward"}
         </span>
       </button>

@@ -1,5 +1,6 @@
-import { useContext, useEffect, useRef, useState } from "react";
+import { useContext } from "react";
 
+import { useDisclosure } from "../hooks";
 import { COLOR_THEMES, type ColorTheme, ThemeContext } from "../theme";
 import { cn } from "../utils";
 
@@ -7,42 +8,25 @@ const COLOR_THEME_OPTIONS = Object.values(COLOR_THEMES);
 
 export const ColorThemeMenu = () => {
   const { colorTheme, setColorTheme } = useContext(ThemeContext);
-  const [isOpen, setIsOpen] = useState<boolean>(false);
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const handler = (event: MouseEvent) => {
-      if (ref.current && !ref.current.contains(event.target as Node)) {
-        setIsOpen(false);
-      }
-    };
-
-    document.addEventListener("mousedown", handler);
-
-    return () => {
-      document.removeEventListener("mousedown", handler);
-    };
-  }, []);
-
-  const handleMenuToggle = () => {
-    setIsOpen((previousState) => !previousState);
-  };
+  const { isOpen, ref, close, toggle } = useDisclosure();
 
   const handleOptionSelectFactory = (option: ColorTheme) => () => {
     setColorTheme(option.id);
-    setIsOpen(false);
+    close();
   };
 
   return (
     <div className="relative" ref={ref}>
       <button
-        onClick={handleMenuToggle}
+        onClick={toggle}
         className={cn(
           "flex size-9 items-center justify-center",
           "rounded-lg transition-colors",
-          "bg-accent/15 text-accent hover:bg-accent/25",
+          "text-ink-muted hover:bg-highlight hover:text-ink",
+          isOpen && "bg-highlight text-ink",
         )}
         title="Change color theme"
+        aria-label="Change color theme"
         aria-haspopup="menu"
         aria-expanded={isOpen}
       >

@@ -5,11 +5,15 @@ import { AuthContext } from "../auth";
 import { ThemeContext } from "../theme";
 import { cn } from "../utils";
 
+import { AccountMenu } from "./account-menu";
 import { ColorThemeMenu } from "./color-theme-menu";
 
 export const Navbar = () => {
   const { user, logout } = useContext(AuthContext);
   const { theme, toggleTheme } = useContext(ThemeContext);
+
+  const themeToggleLabel =
+    theme === "light" ? "Switch to dark mode" : "Switch to light mode";
 
   return (
     <nav
@@ -37,35 +41,27 @@ export const Navbar = () => {
         </svg>
         Naute
       </Link>
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-1.5">
         <ColorThemeMenu />
         <button
           onClick={toggleTheme}
           className={cn(
             "flex size-9 items-center justify-center",
             "rounded-lg transition-colors",
-            "bg-accent/15 text-accent hover:bg-accent/25",
+            "text-ink-muted hover:bg-highlight hover:text-ink",
           )}
-          title={
-            theme === "light" ? "Switch to dark mode" : "Switch to light mode"
-          }
+          title={themeToggleLabel}
+          aria-label={themeToggleLabel}
         >
           <span className="material-icons-outlined text-xl">
             {theme === "light" ? "dark_mode" : "light_mode"}
           </span>
         </button>
         {user && (
-          <button
-            onClick={logout}
-            className={cn(
-              "flex size-9 items-center justify-center",
-              "rounded-lg transition-colors",
-              "bg-danger/15 text-danger hover:bg-danger/25",
-            )}
-            title="Logout"
-          >
-            <span className="material-icons-outlined text-xl">logout</span>
-          </button>
+          <>
+            <span className="bg-edge mx-1.5 h-6 w-px" />
+            <AccountMenu email={user} onLogout={logout} />
+          </>
         )}
       </div>
     </nav>

@@ -6,6 +6,7 @@ import { cn } from "../utils";
 import { Sidebar } from "./sidebar";
 
 interface Props {
+  hasFilters: boolean;
   noteCount: number;
   order: SortOrder;
   searchQuery: string;
@@ -17,11 +18,13 @@ interface Props {
   onOrderChange: (order: SortOrder) => void;
   onSearchChange: (query: string) => void;
   onSortChange: (sort: SortField) => void;
-  onTagSelect: (tags: string[]) => void;
+  onTagsClear: () => void;
+  onTagToggle: (tagName: string) => void;
 }
 
 export const Layout = ({
   children,
+  hasFilters,
   noteCount,
   order,
   searchQuery,
@@ -33,7 +36,8 @@ export const Layout = ({
   onOrderChange,
   onSearchChange,
   onSortChange,
-  onTagSelect,
+  onTagsClear,
+  onTagToggle,
 }: PropsWithChildren<Props>) => {
   const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(false);
 
@@ -49,8 +53,9 @@ export const Layout = ({
     <div className="bg-canvas flex flex-1 flex-col overflow-hidden md:flex-row">
       <div
         className={cn(
-          "border-edge bg-surface overflow-y-auto border-b md:w-1/3 md:border-b-0 md:border-r",
-          isSidebarOpen ? "block" : "hidden md:block",
+          "border-edge bg-surface overflow-y-auto border-b",
+          "flex-col md:w-1/3 md:max-w-md md:overflow-hidden md:border-b-0 md:border-r",
+          isSidebarOpen ? "flex" : "hidden md:flex",
         )}
       >
         <div className="flex items-center justify-between px-5 pt-4 md:hidden">
@@ -79,7 +84,8 @@ export const Layout = ({
           onOrderChange={onOrderChange}
           onSearchChange={onSearchChange}
           onSortChange={onSortChange}
-          onTagSelect={onTagSelect}
+          onTagsClear={onTagsClear}
+          onTagToggle={onTagToggle}
         />
       </div>
       <div className="flex flex-1 flex-col overflow-hidden">
@@ -95,16 +101,8 @@ export const Layout = ({
           >
             <span className="material-icons-outlined text-xl">tune</span>
           </button>
-          {selectedTagNames.length > 0 && (
-            <span className="text-accent ml-2 text-sm font-medium">
-              {selectedTagNames.length} tag
-              {selectedTagNames.length > 1 ? "s" : ""} selected
-            </span>
-          )}
-          {searchQuery && (
-            <span className="text-ink-muted ml-2 truncate text-sm">
-              &ldquo;{searchQuery}&rdquo;
-            </span>
+          {hasFilters && (
+            <span className="bg-accent ml-2 size-2 rounded-full" />
           )}
         </div>
         <main

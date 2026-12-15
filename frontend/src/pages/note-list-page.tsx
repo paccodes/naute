@@ -1,6 +1,6 @@
 import { Link, useNavigate } from "react-router-dom";
 
-import { AiNoteDialog, Layout, NoteCard } from "../components";
+import { AiNoteDialog, Layout, NoteCard, NoteListHeader } from "../components";
 import { useAiNote } from "../hooks";
 import { cn } from "../utils";
 
@@ -12,6 +12,7 @@ export const NoteListPage = () => {
   const navigate = useNavigate();
 
   const {
+    dateField,
     error: listError,
     filteredNotes,
     hasFilters,
@@ -22,10 +23,13 @@ export const NoteListPage = () => {
     selectedTagNames,
     sort,
     tags,
+    handleFiltersClear,
     handleOrderChange,
+    handleSearchClear,
     handleSearchQueryChange,
-    handleSelectedTagNamesChange,
     handleSortChange,
+    handleTagsClear,
+    handleTagToggle,
   } = useNoteListPage();
 
   const {
@@ -65,6 +69,7 @@ export const NoteListPage = () => {
 
   return (
     <Layout
+      hasFilters={hasFilters}
       noteCount={notes.length}
       order={order}
       searchQuery={searchQuery}
@@ -76,7 +81,8 @@ export const NoteListPage = () => {
       onOrderChange={handleOrderChange}
       onSearchChange={handleSearchQueryChange}
       onSortChange={handleSortChange}
-      onTagSelect={handleSelectedTagNamesChange}
+      onTagsClear={handleTagsClear}
+      onTagToggle={handleTagToggle}
     >
       {listError && (
         <div
@@ -89,66 +95,112 @@ export const NoteListPage = () => {
         </div>
       )}
       {isLoading && notes.length === 0 ? (
-        <div className="space-y-4">
+        <div className="space-y-3">
           {Array.from({ length: SKELETON_COUNT }, (_, index) => (
             <div
               key={index}
               className={cn(
-                "animate-pulse rounded-xl border p-5",
-                "border-edge bg-panel",
+                "flex animate-pulse flex-col gap-1.5 rounded-xl border px-5 py-3.5",
+                "border-edge bg-panel shadow-soft",
               )}
             >
-              <div className="bg-highlight mb-3 h-6 w-1/3 rounded" />
-              <div className="bg-highlight mb-2 h-4 w-full rounded" />
-              <div className="bg-highlight h-4 w-2/3 rounded" />
+              <div className="text-[clamp(1rem,0.5rem+2vw,1.125rem)] leading-snug">
+                <div className="bg-highlight w-1/3 rounded">&nbsp;</div>
+              </div>
+              <div className="mt-1 flex items-center gap-3">
+                <div className="flex gap-1.5">
+                  <div className="bg-highlight w-14 rounded-full py-0.5 text-xs">
+                    &nbsp;
+                  </div>
+                  <div className="bg-highlight w-10 rounded-full py-0.5 text-xs">
+                    &nbsp;
+                  </div>
+                </div>
+                <div className="bg-highlight ml-auto h-4 w-12 rounded" />
+              </div>
             </div>
           ))}
         </div>
-      ) : filteredNotes.length === 0 ? (
-        <div
-          className={cn(
-            "flex flex-col items-center justify-center py-20 text-center",
-          )}
-        >
-          <svg
-            className="text-ink-faint mb-4 size-16"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={1}
-              d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+      ) : (
+        <>
+          {notes.length > 0 && (
+            <NoteListHeader
+              hasFilters={hasFilters}
+              noteCount={filteredNotes.length}
+              order={order}
+              searchQuery={searchQuery}
+              selectedTagNames={selectedTagNames}
+              sort={sort}
+              totalNoteCount={notes.length}
+              onFiltersClear={handleFiltersClear}
+              onSearchClear={handleSearchClear}
+              onTagRemove={handleTagToggle}
             />
-          </svg>
-          <h2 className="text-ink-dim mb-3 text-2xl font-semibold">
-            {hasFilters ? "No matching notes" : "No notes yet"}
-          </h2>
-          <p className="text-ink-muted mb-5 text-base">
-            {hasFilters
-              ? "Try adjusting your search or filters"
-              : "Create your first note to get started"}
-          </p>
-          {!hasFilters && (
-            <Link
-              to="/notes/new"
+          )}
+          {filteredNotes.length === 0 ? (
+            <div
               className={cn(
-                "rounded-lg px-5 py-2.5 text-base font-medium transition-colors",
-                "bg-accent text-accent-fg shadow-soft hover:bg-accent-hover",
+                "flex flex-col items-center justify-center py-20 text-center",
               )}
             >
-              Create your first note
-            </Link>
+              <svg
+                className="text-ink-faint mb-4 size-16"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={1}
+                  d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                />
+              </svg>
+              <h2 className="text-ink-dim mb-3 text-2xl font-semibold">
+                {hasFilters ? "No matching notes" : "No notes yet"}
+              </h2>
+              <p className="text-ink-muted mb-5 text-base">
+                {hasFilters
+                  ? "Try adjusting your search or filters"
+                  : "Create your first note to get started"}
+              </p>
+              {hasFilters ? (
+                <button
+                  onClick={handleFiltersClear}
+                  className={cn(
+                    "rounded-lg border px-5 py-2.5 text-base transition-colors",
+                    "border-edge text-ink-dim hover:bg-highlight",
+                  )}
+                >
+                  Clear filters
+                </button>
+              ) : (
+                <Link
+                  to="/notes/new"
+                  className={cn(
+                    "rounded-lg px-5 py-2.5 text-base font-medium transition-colors",
+                    "bg-accent text-accent-fg shadow-soft hover:bg-accent-hover",
+                  )}
+                >
+                  Create your first note
+                </Link>
+              )}
+            </div>
+          ) : (
+            <ul className="space-y-3">
+              {filteredNotes.map((note) => (
+                <li key={note.id}>
+                  <NoteCard
+                    dateField={dateField}
+                    note={note}
+                    selectedTagNames={selectedTagNames}
+                    onTagToggle={handleTagToggle}
+                  />
+                </li>
+              ))}
+            </ul>
           )}
-        </div>
-      ) : (
-        <div className="space-y-4">
-          {filteredNotes.map((note) => (
-            <NoteCard key={note.id} note={note} />
-          ))}
-        </div>
+        </>
       )}
       {isFormatDialogVisible && (
         <AiNoteDialog

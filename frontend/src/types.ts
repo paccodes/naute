@@ -5,4 +5,6 @@ export interface Tag {
 
 export type SortField = "createdAt" | "updatedAt" | "title";
 
+export type DateField = Exclude<SortField, "title">;
+
 export type SortOrder = "asc" | "desc";
