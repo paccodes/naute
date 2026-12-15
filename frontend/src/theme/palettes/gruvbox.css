@@ -1,10 +1,10 @@
 :root[data-color-theme="gruvbox"] {
   /* Backgrounds */
-  --base: #fbf1c7;
-  --surface: #f2e5bc;
-  --panel: #f9f5d7;
+  --base: #f2e5bc;
+  --surface: #ebdbb2;
+  --panel: #fbf1c7;
   --float: #ebdbb2;
-  --highlight: #d5c4a1;
+  --highlight: #e0cfac;
 
   /* Foregrounds */
   --ink: #3c3836;
@@ -13,16 +13,16 @@
   --ink-faint: #a89984;
 
   /* Borders */
-  --edge: #d5c4a1;
+  --edge: #e0cfac;
 
   /* Accent */
   --accent: #076678;
-  --accent-hover: #458588;
+  --accent-hover: #005767;
   --accent-fg: #fbf1c7;
 
   /* Tags */
-  --tag: #ebdbb2;
-  --tag-fg: #076678;
+  --tag: #bad9e2;
+  --tag-fg: #035d6e;
 
   /* Active/Selected */
   --active: #076678;
@@ -30,8 +30,8 @@
 
   /* Danger */
   --danger: #9d0006;
-  --danger-hover: #cc241d;
-  --danger-dim: #f4d0c0;
+  --danger-hover: #850105;
+  --danger-dim: #f9dad6;
   --danger-fg: #fbf1c7;
 
   /* Shadows */
@@ -45,7 +45,7 @@
   --surface: #1d2021;
   --panel: #32302f;
   --float: #1d2021;
-  --highlight: #3c3836;
+  --highlight: #3e3a38;
 
   /* Foregrounds */
   --ink: #ebdbb2;
@@ -54,16 +54,16 @@
   --ink-faint: #665c54;
 
   /* Borders */
-  --edge: #3c3836;
+  --edge: #3e3a38;
 
   /* Accent */
   --accent: #83a598;
-  --accent-hover: #458588;
+  --accent-hover: #92b5a7;
   --accent-fg: #282828;
 
   /* Tags */
-  --tag: #3c3836;
-  --tag-fg: #83a598;
+  --tag: #243d34;
+  --tag-fg: #8eb1a3;
 
   /* Active/Selected */
   --active: #83a598;
@@ -71,8 +71,8 @@
 
   /* Danger */
   --danger: #fb4934;
-  --danger-hover: #cc241d;
-  --danger-dim: #722529;
+  --danger-hover: #ff6c58;
+  --danger-dim: #49322e;
   --danger-fg: #ebdbb2;
 
   /* Shadows */
