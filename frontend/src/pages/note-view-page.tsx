@@ -1,13 +1,17 @@
-import { MarkdownContent } from "../components";
+import { MarkdownContent, NoteOutline } from "../components";
 import { cn } from "../utils";
 
 import { useNoteViewPage } from "./use-note-view-page";
 
 export const NoteViewPage = () => {
   const {
+    activeHeadingId,
+    headings,
     isLoading,
     markdownHtml,
     note,
+    scrollRef,
+    handleHeadingClickFactory,
     handleNavigateEdit,
     handleNavigateHome,
   } = useNoteViewPage();
@@ -81,8 +85,20 @@ export const NoteViewPage = () => {
           </div>
         </div>
       </div>
-      <div className="flex-1 overflow-y-auto p-4 md:px-8 md:py-6">
-        <MarkdownContent className="mx-auto max-w-5xl" html={markdownHtml} />
+      <div className="flex min-h-0 flex-1">
+        <div
+          ref={scrollRef}
+          className="flex-1 overflow-y-auto p-4 md:px-8 md:py-6"
+        >
+          <MarkdownContent className="mx-auto max-w-5xl" html={markdownHtml} />
+        </div>
+        {headings.length > 0 && (
+          <NoteOutline
+            activeHeadingId={activeHeadingId}
+            headings={headings}
+            onHeadingClickFactory={handleHeadingClickFactory}
+          />
+        )}
       </div>
     </div>
   );

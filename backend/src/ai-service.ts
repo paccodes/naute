@@ -19,6 +19,7 @@ Return ONLY valid JSON with this exact structure:
 Rules:
 - title: derive a concise, descriptive title from the content, max 200 characters
 - content: restructure the raw text into well-formatted markdown with headings, lists, code blocks as appropriate; preserve all information from the original text
+- structure: organize sections with ## and ### headings; do not start with a # title heading (the title is shown separately) and do not include a table of contents, omitting any existing one (the app generates navigation from the headings)
 - tags: 1-5 tags inferred from the content, lowercase kebab-case only (e.g. "machine-learning", "javascript")
 - Return ONLY the JSON object, no other text`,
 
@@ -34,6 +35,7 @@ Return ONLY valid JSON with this exact structure:
 Rules:
 - title: concise and descriptive, max 200 characters
 - content: well-structured markdown with headings, lists, code blocks as appropriate
+- structure: organize sections with ## and ### headings; do not start with a # title heading (the title is shown separately) and do not include a table of contents (the app generates navigation from the headings)
 - tags: 1-5 tags, lowercase kebab-case only (e.g. "machine-learning", "javascript")
 - Return ONLY the JSON object, no other text`,
 };

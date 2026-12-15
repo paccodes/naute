@@ -7,4 +7,5 @@ export { Navbar } from "./navbar";
 export { NoteCard } from "./note-card";
 export { NoteListHeader } from "./note-list-header";
 export { NoteEditor } from "./note-editor";
+export { NoteOutline } from "./note-outline";
 export { NoteWorkspace } from "./note-workspace";

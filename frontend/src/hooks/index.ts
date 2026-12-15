@@ -5,5 +5,6 @@ export { useDisclosure } from "./use-disclosure";
 export { useMarkdown } from "./use-markdown";
 export { useNote } from "./use-note";
 export { useNoteEditor } from "./use-note-editor";
+export { useNoteOutline } from "./use-note-outline";
 export { useNotes } from "./use-notes";
 export { useSaveNote } from "./use-save-note";
