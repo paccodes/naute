@@ -6,6 +6,7 @@
 @import "tailwindcss";
 @import "./theme/palettes/gruvbox.css";
 @import "./theme/palettes/kanagawa.css";
+@import "./theme/palettes/samarkand.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 

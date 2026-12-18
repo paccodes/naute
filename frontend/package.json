@@ -26,6 +26,8 @@
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-router-dom": "^7.1.0",
+    "samarkand-codemirror-theme": "github:paccodes/samarkand-codemirror-theme",
+    "samarkand-vscode-theme": "github:paccodes/samarkand-vscode-theme",
     "shiki": "^4.0.2"
   },
   "devDependencies": {

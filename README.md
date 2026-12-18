@@ -9,7 +9,7 @@ Naute is an open-source, self-hosted markdown notebook you deploy to your own AW
 - 📝 **Split-pane Markdown editor** — CodeMirror 6 on the left, live preview on the right; code blocks render through Shiki with IDE-grade syntax highlighting, so it's a notebook for prose and code alike
 - 🤖 **AI-powered notes** — generate notes from a prompt or format raw text into structured markdown, powered by Claude
 - 🧭 **Note outline** — an "On this page" panel lists a note's headings on wide screens and highlights the section you're reading
-- 🎨 **Color themes** — Kanagawa and Gruvbox, each with light and dark variants
+- 🎨 **Color themes** — Kanagawa, Gruvbox and Samarkand, each with light and dark variants
 - 🔍 **Search, sort & filter** — find notes by title, sort by date or name, filter by tags
 - 🏷️ **Tagging system** — organize notes with tags, filter by multiple tags at once
 - 🔐 **Cognito authentication** — OAuth 2.0 Authorization Code + PKCE with optional TOTP MFA

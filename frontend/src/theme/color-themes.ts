@@ -1,8 +1,13 @@
 import {
   GRUVBOX_CODEMIRROR_THEMES,
   KANAGAWA_CODEMIRROR_THEMES,
+  SAMARKAND_CODEMIRROR_THEMES,
 } from "./codemirror";
-import { GRUVBOX_SHIKI_THEMES, KANAGAWA_SHIKI_THEMES } from "./shiki";
+import {
+  GRUVBOX_SHIKI_THEMES,
+  KANAGAWA_SHIKI_THEMES,
+  SAMARKAND_SHIKI_THEMES,
+} from "./shiki";
 import type { ColorTheme, ColorThemeId } from "./types";
 
 export const COLOR_THEMES: Record<ColorThemeId, ColorTheme> = {
@@ -17,6 +22,12 @@ export const COLOR_THEMES: Record<ColorThemeId, ColorTheme> = {
     label: "Gruvbox",
     codeMirror: GRUVBOX_CODEMIRROR_THEMES,
     shiki: GRUVBOX_SHIKI_THEMES,
+  },
+  samarkand: {
+    id: "samarkand",
+    label: "Samarkand",
+    codeMirror: SAMARKAND_CODEMIRROR_THEMES,
+    shiki: SAMARKAND_SHIKI_THEMES,
   },
 };
 
